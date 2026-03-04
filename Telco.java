@@ -1,0 +1,40 @@
+public class Telco implements TelcoSubscription{
+    private String telcoName;
+    private double promoPrice;
+    private int dataAllowance;
+    private boolean unliCallText;
+
+    public Telco(String telcoName, double promoPrice, int dataAllowance, boolean unliCallTex){
+        this.telcoName = telcoName;
+        this.promoPrice = promoPrice;
+        this.dataAllowance = dataAllowance;
+        this.unliCallText = unliCallTex;
+    }
+
+    @Override
+    public String accept(UsagePromo promo, double price){
+        this.promoPrice = price;
+        return promo.showAllowance(telcoName, price);
+    }
+
+
+   @Override
+   public String accept(UnliCallsTextOffer unliPackage, boolean unliCallText){
+    this.unliCallText = unliCallText;
+    return unliPackage.showUnliCallsTextOffer(telcoName, unliCallText);
+   }
+
+   public String getTelcoName(){
+    return telcoName;
+   }
+
+   public double getPromoPrice(){
+    return promoPrice;
+   }
+
+   public boolean getUnliCallText(){
+    return unliCallText;
+   }
+}
+
+ 

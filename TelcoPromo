@@ -1,0 +1,22 @@
+public class TelcoPromo {
+    public static void main(String[] args) {
+        TelcoSubscription smart = new Telco("Smart", 500, 15, false);
+        TelcoSubscription globe = new Telco("Globe", 450, 10, true);
+        TelcoSubscription ditto = new Telco("Ditto", 400, 8, true);
+
+        UsagePromo promo = new TelcoAllowance();
+        UnliCallsTextOffer unli = new UnliCallsTextPackage();
+
+        // Data Usage Offers
+        System.out.println("Smart Data Usage: " + smart.accept(promo, 500));
+        System.out.println("Globe Data Usage: " + globe.accept(promo, 450));
+        System.out.println("Ditto Data Usage: " + ditto.accept(promo, 400));
+
+        System.out.println(); // Space for readability
+
+        // Unlimited Call/Text Offers
+        System.out.println("Smart Unli Offer: " + smart.accept(unli, ((Telco)smart).getUnliCallText()));
+        System.out.println("Globe Unli Offer: " + globe.accept(unli, ((Telco)globe).getUnliCallText()));
+        System.out.println("Ditto Unli Offer: " + ditto.accept(unli, ((Telco)ditto).getUnliCallText()));
+    }
+}
